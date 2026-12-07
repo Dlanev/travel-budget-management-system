@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Budget</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="plane">✈</span> TRAVEL BUDGET</a>
+  <nav><button class="nav-link active" data-page="dashboard">Dashboard</button>
+    <button class="nav-link" data-page="trips">Trips</button>
+    <button class="nav-link" data-page="categories">Categories</button>
+    <button class="nav-link" data-page="transactions">Expenses</button>
+    <button class="nav-link" data-page="auth">Login / Register</button>
+    <button class="nav-link" data-page="team">Our Team</button></nav>
+</header>
+<main>
+  <section id="dashboard" class="page">
+    <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>My Dashboard</h1>
+      <p class="muted">Welcome back! Manage your travel expenses.</p></div>
+      <button class="primary" data-page="trips">＋ Add Trip</button></div>
+    <div class="stats">
+      <article class="card"><span class="icon">▣</span><div><p class="muted">Total Budget</p><h2 id="budget">Rp0</h2></div></article>
+      <article class="card"><span class="icon">▤</span><div><p class="muted">Total Expenses</p><h2 id="expenses">Rp0</h2></div></article>
+      <article class="card wide"><div class="row"><div><p class="muted">Remaining Budget</p><h2 class="green" id="remaining">Rp0</h2></div><strong id="percent">0% used</strong></div>
+        <div class="progress"><span id="progress"></span></div></article>
+    </div>
+    <div class="columns">
+      <section class="panel"><div class="row"><h2>My Trips</h2><button class="small" data-page="trips">View all</button></div><div id="trip-preview"></div></section>
+      <section class="panel"><div class="row"><h2>Recent Transactions</h2><button class="small" data-page="transactions">View all</button></div><div id="transaction-preview"></div></section>
+    </div>
+  </section>
+
+  <section id="trips" class="page hidden">
+    <div class="page-heading"><div><p class="eyebrow">YOUR JOURNEYS</p><h1>My Trips</h1><p class="muted">Create and manage your travel plans.</p></div></div>
+    <form id="trip-form" class="form-card">
+      <h2>Add a Trip</h2><div class="form-grid">
+      <label>Trip name<input name="trip_name" required placeholder="e.g. Bali Vacation"></label>
+      <label>Destination<input name="destination" required placeholder="e.g. Bali"></label>
+      <label>Start date<input name="start_date" type="date" required></label>
+      <label>End date<input name="end_date" type="date" required></label>
+      <label>Total budget (IDR)<input name="total_budget" type="number" min="1" required placeholder="5000000"></label>
+      </div><button class="primary">Save Trip</button>
+    </form><div id="trips-list" class="list-grid"></div>
+  </section>
+
+  <section id="categories" class="page hidden">
+    <div class="page-heading"><div><p class="eyebrow">ORGANIZE EXPENSES</p><h1>Categories</h1><p class="muted">Group your spending by category.</p></div></div>
+    <form id="category-form" class="form-card inline-form"><h2>Add Category</h2>
+      <label>Category name<input name="category_name" required placeholder="e.g. Entertainment"></label>
+      <label>Description<input name="description" required placeholder="Short description"></label>
+      <button class="primary">Add Category</button></form>
+    <div id="categories-list" class="list-grid"></div>
+  </section>
+
+  <section id="transactions" class="page hidden">
+    <div class="page-heading"><div><p class="eyebrow">TRACK YOUR SPENDING</p><h1>Expenses</h1><p class="muted">Record every transaction during your trip.</p></div></div>
+    <form id="transaction-form" class="form-card"><h2>Add Transaction</h2><div class="form-grid">
+      <label>Trip<select name="trip_id" id="trip-select" required></select></label>
+      <label>Category<select name="category_id" id="category-select" required></select></label>
+      <label>Description<input name="description" required placeholder="e.g. Lunch"></label>
+      <label>Amount (IDR)<input name="amount" type="number" min="1" required placeholder="50000"></label>
+      <label>Date<input name="transaction_date" type="date" required></label>
+      </div><button class="primary">Save Transaction</button></form>
+    <div id="transactions-list" class="list-grid"></div>
+  </section>
+
+  <section id="team" class="page hidden">
+    <div class="page-heading"><div><p class="eyebrow">THE PEOPLE BEHIND THE PROJECT</p><h1>Meet Our Team</h1>
+      <p class="muted">Kelompok Childfree · Travel Budget Management System</p></div></div>
+    <div class="team-intro panel"><span class="team-mark">✦</span><div><h2>Built by Childfree</h2>
+      <p class="muted">A student project for planning trips, organizing expenses, and monitoring travel budgets.</p></div></div>
+    <div class="team-grid">
+      <article class="member-card">
+        <div class="member-avatar" aria-label="Inisial FA">FA</div>
+        <p class="member-role">TEAM MEMBER</p><h2>Fadhlan Anargya Agustian</h2>
+        <p class="member-id">NIM 103012400006</p><span class="member-tag">Universitas Telkom</span>
+      </article>
+      <article class="member-card">
+        <div class="member-avatar" aria-label="Inisial HA">HA</div>
+        <p class="member-role">TEAM MEMBER</p><h2>Hara Akmal Ardhani</h2>
+        <p class="member-id">NIM 103012430031</p><span class="member-tag">Universitas Telkom</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="auth" class="page hidden">
+    <div class="auth-wrap"><div class="auth-card"><div class="tabs"><button class="tab active" id="login-tab">Login</button><button class="tab" id="register-tab">Register</button></div>
+      <form id="login-form"><h1>Welcome back</h1><p class="muted">Login to manage your travel budget.</p>
+        <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" required placeholder="Password"></label><button class="primary full">Login</button></form>
+      <form id="register-form" class="hidden"><h1>Create account</h1><p class="muted">Start planning and tracking your travel budget.</p>
+        <label>Full name<input name="full_name" required placeholder="Your full name"></label>
+        <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" required placeholder="Create a password"></label>
+        <button class="primary full">Register</button></form>
+      <p id="auth-message" class="muted"></p></div></div>
+  </section>
+</main>
+<footer>TRAVEL BUDGET · Plan better, travel smarter.</footer>
+<div id="toast" role="status"></div>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body></html>
